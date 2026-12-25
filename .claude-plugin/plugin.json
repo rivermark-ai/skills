@@ -1,0 +1,22 @@
+{
+  "name": "rivermark",
+  "version": "1.0.0",
+  "description": "Get designs made by Rivermark, an AI designer: ads, social posts, carousels, slides, posters, logos, brand boards and motion graphics, in your brand and fully editable.",
+  "author": {
+    "name": "rivermark-ai",
+    "url": "https://rivermark.ai"
+  },
+  "homepage": "https://rivermark.ai",
+  "repository": "https://github.com/rivermark-ai/skills",
+  "keywords": [
+    "design",
+    "graphic-design",
+    "social-media",
+    "ads",
+    "slides",
+    "branding",
+    "motion-graphics",
+    "canvas",
+    "agent-skill"
+  ]
+}

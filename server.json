@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rivermark-ai/rivermark",
+  "title": "Rivermark",
+  "description": "Get ads, posts, slides and other designs made by an AI designer, in your brand and fully editable.",
+  "websiteUrl": "https://rivermark.ai",
+  "repository": {
+    "url": "https://github.com/rivermark-ai/skills",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.rivermark.ai/mcp"
+    }
+  ]
+}
