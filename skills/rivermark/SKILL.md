@@ -10,11 +10,9 @@ the user's projects: you can ask Rivermark for designs, look at what it made, vi
 or AI edits (made by prompting the Rivermark agent), show your own material, and take the finished work
 into files or code.
 
-Rivermark is fast and precise; for tiny changes and design collaboration, the user might prefer to
-prompt it directly in the app rather than engaging in a longer iteration cycle with you (the coding
-agent). Rivermark also has precise Figma/Canva-like controls as well. However, you bring the
-context about the user itself, their company, their usecase, their workstream, etc. Combine these
-two strengths!
+For tiny changes or close collaboration, the user may prefer to prompt Rivermark directly in the app,
+which also has precise Figma- and Canva-like controls. What you bring is context: the user, their
+company, the work around the design. Combine the two.
 
 For design work, ask Rivermark with `edit` rather than writing the HTML yourself. It knows the canvas and
 the project's conversation so far, and its design is what the user came for. You bring what it can't see:
@@ -46,8 +44,47 @@ rivermark -p <projectId> edit --instruction - -f logo.svg < brief.md
 rivermark -p <projectId> render summer-sale/ad-2.html     # look at what came back
 ```
 
-Then show the user the result, with the link `edit` printed. If they have no project yet, or want this work
-kept apart from the others, make one with `rivermark create "<name>"`.
+Then show the user the result, with the link `edit` printed.
+
+## Keep a brand in one project
+
+A project has room for all of a brand's work: the brand board on one page, and a page for each campaign or
+kind of piece. Rivermark designs from the board and remembers what it has learned, so new work belongs where
+the brand already is.
+
+Look for the brand's project in `projects` first. If there is none, make it and set up the brand before
+anything else:
+
+```bash
+rivermark create "Acme"
+rivermark -p <projectId> edit -f logo.svg -f brand-guide.pdf \
+  --instruction "Import https://acme.com as a brand board. Nothing else for now."
+rivermark -p <projectId> set-meta "Acme's project: the brand on one page, a page per campaign."
+```
+
+Show the user the board and fix what's off before you build on it. After that, say in each brief which page
+the work goes on, or ask for a new one. Skip the board when there is no brand, such as for a birthday card.
+
+When the user wants work kept apart, or wants to try a direction without touching the original, copy the
+project instead of setting up the brand again:
+
+```bash
+rivermark -p <projectId> duplicate "Acme rebrand"
+```
+
+The copy has every page, the brand, the version history and Rivermark's memory of the conversation. Later changes
+to one don't reach the other. The project's note isn't copied, so give the copy its own.
+
+For a clean start with just the brand, take the copy back to when the brand was set up and nothing else was made.
+The original stays as it is:
+
+```bash
+rivermark -p <copyId> versions      # find the last version of the brand board, before other work
+rivermark -p <copyId> restore 4
+```
+
+`render` the board there first: if the brand was improved later, bring those frames over with `read` and `write`.
+Leaving a note on that version when the user approves the board makes it easy to find.
 
 ---
 
@@ -186,7 +223,8 @@ Every version stays in the history, so you can restore a newer one the same way 
 Rivermark's memory of the conversation goes back with the project, so put what it should still know in your next
 brief. The project's note stays as it is: update it if it no longer holds.
 
-To bring back a single frame, `read` it with `--version` and `write` it.
+**It takes back every page**, other campaigns' work included, so check in `versions` what came after. If there is
+newer work to keep, bring back single frames instead: `read` each with `--version` and `write` it.
 
 ---
 
@@ -237,6 +275,7 @@ and `create` take `-p <projectId>`.
 | -------------------------------------------------------------------------------- | ----------------------------------------------- |
 | `projects`                                                                       | List the user's projects                        |
 | `create <name> [--team]`                                                         | Make an empty project, theirs or their team's   |
+| `duplicate <name>`                                                               | Copy the whole project into a new one           |
 | `info`                                                                           | The project's name, link, owner and note        |
 | `edit --instruction <text or -> [-f <file>]...`                                  | Brief Rivermark. `-` reads the brief from stdin |
 | `render <path> [-o file] [--scale s] [--time ms] [--version n]`                  | Save a picture of a frame                       |
